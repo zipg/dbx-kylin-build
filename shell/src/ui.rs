@@ -108,7 +108,8 @@ pub fn run(icon: Option<PathBuf>, backend: Backend, smoke_out: Option<PathBuf>, 
         }
     });
 
-    let exit_code = app.run();
+    // 不要把外壳自己的参数交给 GApplication：它会把未知选项当错误退出。
+    let exit_code = app.run_with_args(&["dbx-desktop"]);
     if let Ok(mut guard) = backend_state.try_borrow_mut() {
         if let Some(mut backend) = guard.take() {
             backend.shutdown();
