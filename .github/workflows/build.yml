@@ -37,11 +37,14 @@ jobs:
           docker run --rm -v "$PWD:/w" -w /w debian:bullseye bash -lc '
             set -euo pipefail
             export DEBIAN_FRONTEND=noninteractive
-            cat > /etc/apt/sources.list <<'EOF'
-            deb http://archive.debian.org/debian bullseye main
-            deb http://archive.debian.org/debian-security bullseye-security main
-            EOF
-            printf 'Acquire::Check-Valid-Until "false";\nAcquire::Retries "5";\n' > /etc/apt/apt.conf.d/99archive
+            printf "%s\n" \
+              "deb http://archive.debian.org/debian bullseye main" \
+              "deb http://archive.debian.org/debian-security bullseye-security main" \
+              > /etc/apt/sources.list
+            printf "%s\n" \
+              "Acquire::Check-Valid-Until \"false\";" \
+              "Acquire::Retries \"5\";" \
+              > /etc/apt/apt.conf.d/99archive
             apt_install() {
               for attempt in 1 2 3 4 5; do
                 if apt-get update && apt-get install -y --no-install-recommends "$@"; then
@@ -116,11 +119,14 @@ jobs:
           docker run --rm -v "$PWD/out/kylin:/pkg:ro" debian:bullseye bash -lc '
             set -euo pipefail
             export DEBIAN_FRONTEND=noninteractive
-            cat > /etc/apt/sources.list <<'EOF'
-            deb http://archive.debian.org/debian bullseye main
-            deb http://archive.debian.org/debian-security bullseye-security main
-            EOF
-            printf 'Acquire::Check-Valid-Until "false";\nAcquire::Retries "5";\n' > /etc/apt/apt.conf.d/99archive
+            printf "%s\n" \
+              "deb http://archive.debian.org/debian bullseye main" \
+              "deb http://archive.debian.org/debian-security bullseye-security main" \
+              > /etc/apt/sources.list
+            printf "%s\n" \
+              "Acquire::Check-Valid-Until \"false\";" \
+              "Acquire::Retries \"5\";" \
+              > /etc/apt/apt.conf.d/99archive
             apt_install() {
               for attempt in 1 2 3 4 5; do
                 if apt-get update && apt-get install -y --no-install-recommends "$@"; then
