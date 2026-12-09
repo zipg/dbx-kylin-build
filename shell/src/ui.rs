@@ -203,6 +203,11 @@ fn build_window(app: &gtk::Application, launch: &LaunchInfo) -> (gtk::Applicatio
         });
     });
 
+    webview.connect_load_failed(|_, _event, uri, error| {
+        eprintln!("[dbx-shell] 页面加载失败 {uri}: {error}");
+        false
+    });
+
     let window = gtk::ApplicationWindow::new(app);
     window.set_title("DBX");
     window.set_default_size(1400, 880);
@@ -220,6 +225,22 @@ fn build_window(app: &gtk::Application, launch: &LaunchInfo) -> (gtk::Applicatio
 fn attach_ui_smoke(webview: &WebView, out_dir: &Path, hold_seconds: u32, smoke_result: Rc<RefCell<Option<bool>>>) {
     let out_dir: PathBuf = out_dir.to_path_buf();
     let webview = webview.clone();
+
+    {
+        let smoke_result = smoke_result.clone();
+        let out_dir = out_dir.clone();
+        glib::timeout_add_seconds_local_once(45, move || {
+            if smoke_result.borrow().is_some() {
+                return;
+            }
+            *smoke_result.borrow_mut() = Some(false);
+            eprintln!("UI_SMOKE_TIMEOUT: 45s 内未完成探针（页面未加载完成？）");
+            let report = serde_json::json!({ "ok": false, "timeout": true });
+            let _ = std::fs::create_dir_all(&out_dir);
+            let _ = std::fs::write(out_dir.join("ui-smoke-report.json"), format!("{report:#}\n"));
+            gtk::main_quit();
+        });
+    }
 
     webview.connect_load_changed(move |webview, event| {
         if event != webkit2gtk::LoadEvent::Finished {
