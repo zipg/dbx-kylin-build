@@ -1,0 +1,1 @@
+import{Nt as e,Vt as t,Y as n,Yt as r,in as i,sn as a,yn as o,zn as s}from"./ui-BmzerXEh.js";var c=t({__name:`PopoverAnchor`,props:{reference:{},asChild:{type:Boolean},as:{}},setup(t){let c=t;return(t,l)=>(i(),e(s(n),r({"data-slot":`popover-anchor`},c),{default:o(()=>[a(t.$slots,`default`)]),_:3},16))}});export{c as t};

@@ -1,0 +1,1 @@
+function e(e,t){let n=e.slice(0,t).split(/\n/);return{line:n.length,col:n[n.length-1].length+1}}export{e as t};

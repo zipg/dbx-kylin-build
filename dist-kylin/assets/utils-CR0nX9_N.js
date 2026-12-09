@@ -1,0 +1,1 @@
+var e=e=>e[e.length-1],t=e=>e.sort((e,t)=>t.length-e.length||e.localeCompare(t)),n=e=>e.replace(/\s+/gu,` `),r=e=>/\n/.test(e);export{t as i,r as n,e as r,n as t};

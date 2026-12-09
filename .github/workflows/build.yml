@@ -1,0 +1,140 @@
+name: build
+
+# 临时构建仓：产物仓里只有外壳源码、前端降级产物与打包脚本，
+# 后端直接取上游官方静态 musl 包（零 glibc 依赖），因此在 GitHub runner 上
+# 几分钟就能出双架构兼容包。正式流水线仍在 zipg/dbx 的 feat/kylin-compat 分支。
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 包版本号（与上游 static 资产版本一致）
+        default: "0.6.16"
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arch: amd64
+            upstream: x64
+            runner: ubuntu-22.04
+          - arch: aarch64
+            upstream: arm64
+            runner: ubuntu-24.04-arm
+    runs-on: ${{ matrix.runner }}
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Build shell (debian:bullseye, glibc 2.31)
+        run: |
+          set -euo pipefail
+          mkdir -p out
+          docker run --rm -v "$PWD:/w" -w /w debian:bullseye bash -lc '
+            set -euo pipefail
+            export DEBIAN_FRONTEND=noninteractive
+            apt-get update
+            apt-get install -y --no-install-recommends \
+              ca-certificates curl git pkg-config build-essential binutils file \
+              libgtk-3-dev libwebkit2gtk-4.0-dev
+            rm -rf /var/lib/apt/lists/*
+            echo "基底 glibc: $(getconf GNU_LIBC_VERSION | awk "{print \$2}")"
+            echo "webkit2gtk-4.0: $(pkg-config --modversion webkit2gtk-4.0)"
+            curl -sSf https://sh.rustup.rs | sh -s -- -y --profile minimal --default-toolchain 1.88.0 >/dev/null
+            . "$HOME/.cargo/env"
+            cd /w/shell
+            cargo build --release --locked
+            cp target/release/dbx-desktop /w/out/dbx-desktop
+            bin=/w/out/dbx-desktop
+            max_glibc="$(objdump -T "$bin" | grep -oE "GLIBC_[0-9.]+" | sort -V | tail -1)"
+            echo "最高 GLIBC 符号: $max_glibc"
+            if [ "$(printf "GLIBC_2.31\n%s\n" "$max_glibc" | sort -V | tail -1)" != "GLIBC_2.31" ]; then
+              echo "GLIBC 符号超过 2.31" >&2; exit 1
+            fi
+            readelf -d "$bin" | grep NEEDED | sed "s/^/  /"
+            if readelf -d "$bin" | grep -qE "libwebkit2gtk-4\.1|libsoup-3\.0"; then
+              echo "错误链接 4.1/soup3" >&2; exit 1
+            fi
+            if ! readelf -d "$bin" | grep -q "libwebkit2gtk-4\.0"; then
+              echo "未链接 libwebkit2gtk-4.0" >&2; exit 1
+            fi
+          '
+
+      - name: Fetch upstream static backend
+        env:
+          VERSION: ${{ inputs.version }}
+          UPSTREAM: ${{ matrix.upstream }}
+        run: |
+          set -euo pipefail
+          asset="DBX_${VERSION}_${UPSTREAM}-browser-static.tar.gz"
+          url="https://github.com/t8y2/dbx/releases/download/v${VERSION}/${asset}"
+          echo "下载 $url"
+          curl -sSfL --retry 3 --retry-delay 5 -o dbx-web.tar.gz "$url"
+          mkdir -p upstream && tar -xzf dbx-web.tar.gz -C upstream
+          web_bin="$(find upstream -name dbx-web-bin -type f | head -1)"
+          test -n "$web_bin"
+          readelf -l "$web_bin" | grep -q "Requesting program interpreter" && { echo "后端不是静态" ; exit 1; } || true
+          readelf -d "$web_bin" | grep -q "Shared library:" && { echo "后端仍有动态依赖"; exit 1; } || true
+          echo "WEB_BIN=$web_bin" >> "$GITHUB_ENV"
+
+      - name: Package
+        env:
+          VERSION: ${{ inputs.version }}
+          ARCH: ${{ matrix.arch }}
+        run: |
+          set -euo pipefail
+          bash package.sh \
+            --version "$VERSION" \
+            --arch "$ARCH" \
+            --shell out/dbx-desktop \
+            --web-bin "$WEB_BIN" \
+            --dist dist-kylin \
+            --icon icon.png \
+            --out out/kylin
+
+      - name: Smoke test package (WebKitGTK 4.0, headless)
+        run: |
+          set -euo pipefail
+          docker run --rm -v "$PWD/out/kylin:/pkg:ro" debian:bullseye bash -lc '
+            set -euo pipefail
+            export DEBIAN_FRONTEND=noninteractive
+            apt-get update
+            apt-get install -y --no-install-recommends \
+              ca-certificates xvfb dbus-x11 xauth fonts-noto-cjk imagemagick \
+              libgtk-3-0 libwebkit2gtk-4.0-37 libsoup2.4-1 file
+            rm -rf /var/lib/apt/lists/*
+            work="$HOME/dbx"
+            mkdir -p "$work"
+            tar -xzf /pkg/DBX-*-kylin.tar.gz -C "$work"
+            export XDG_DATA_HOME="$work/xdg"
+            echo "== --smoke-test =="
+            WEBKIT_DISABLE_SANDBOX_THIS_IS_DANGEROUS=1 "$work/DBX/bin/dbx-desktop" --smoke-test
+            echo "== --ui-smoke =="
+            mkdir -p "$work/ui"
+            xvfb-run -a -s "-screen 0 1440x900x24" dbus-run-session -- bash -c "
+              export WEBKIT_DISABLE_SANDBOX_THIS_IS_DANGEROUS=1 WEBKIT_DISABLE_COMPOSITING_MODE=1 WEBKIT_DISABLE_DMABUF_RENDERER=1
+              \"$work/DBX/bin/dbx-desktop\" --ui-smoke \"$work/ui\" --hold 6 &
+              app=\$!
+              sleep 10
+              import -window root \"$work/ui/screenshot.png\" 2>/dev/null || true
+              wait \$app
+            "
+            ls -l "$work/ui"
+            test -s "$work/ui/ui-smoke-report.json"
+            cat "$work/ui/ui-smoke-report.json"
+          '
+
+      - name: Upload package
+        uses: actions/upload-artifact@v4
+        with:
+          name: DBX-kylin-${{ matrix.arch }}
+          path: |
+            out/kylin/DBX-*-kylin.tar.gz
+            out/kylin/DBX-*-installer
+            out/kylin/SHA256SUMS-*.txt
+          if-no-files-found: error
+          retention-days: 14

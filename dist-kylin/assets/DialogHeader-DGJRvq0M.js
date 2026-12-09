@@ -1,0 +1,1 @@
+import{Bn as e,Ft as t,Vt as n,in as r,sn as i,zn as a}from"./ui-BmzerXEh.js";import{t as o}from"./utils-DrwVPdAt.js";var s=n({__name:`DialogHeader`,props:{class:{type:[Boolean,null,String,Object,Array]}},setup(n){let s=n;return(n,c)=>(r(),t(`div`,{"data-slot":`dialog-header`,class:e(a(o)(`gap-2 flex flex-col`,s.class))},[i(n.$slots,`default`)],2))}});export{s as t};
