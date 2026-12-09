@@ -12,7 +12,10 @@ use std::time::Instant;
 use gio::prelude::*;
 use glib::Cast;
 use gtk::prelude::*;
-use webkit2gtk::prelude::*;
+use webkit2gtk::{
+    DownloadExt, PolicyDecisionExt, PolicyDecisionType, SettingsExt as WebkitSettingsExt, URIRequestExt,
+    WebContext, WebContextExt, WebView, WebViewExt,
+};
 
 use crate::backend::Backend;
 
@@ -111,8 +114,8 @@ pub fn run(icon: Option<PathBuf>, backend: Backend, smoke_out: Option<PathBuf>, 
     }
 }
 
-fn build_window(app: &gtk::Application, launch: &LaunchInfo) -> (gtk::ApplicationWindow, webkit2gtk::WebView) {
-    let context = webkit2gtk::WebContext::default();
+fn build_window(app: &gtk::Application, launch: &LaunchInfo) -> (gtk::ApplicationWindow, WebView) {
+    let context = WebContext::new();
 
     if let Some((name, value)) = &launch.cookie {
         if let Some(cookie_manager) = context.cookie_manager() {
@@ -127,8 +130,8 @@ fn build_window(app: &gtk::Application, launch: &LaunchInfo) -> (gtk::Applicatio
         }
     }
 
-    let webview = webkit2gtk::WebView::with_context(&context);
-    if let Some(settings) = webview.settings() {
+    let webview = WebView::with_context(&context);
+    if let Some(settings) = WebViewExt::settings(&webview) {
         settings.set_enable_webgl(true);
         settings.set_enable_smooth_scrolling(true);
         settings.set_enable_page_cache(false);
@@ -136,7 +139,7 @@ fn build_window(app: &gtk::Application, launch: &LaunchInfo) -> (gtk::Applicatio
 
     let origin = format!("http://127.0.0.1:{}", launch.port);
     webview.connect_decide_policy(glib::clone!(@strong origin => move |_, decision, decision_type| {
-        if decision_type != webkit2gtk::PolicyDecisionType::NavigationAction {
+        if decision_type != PolicyDecisionType::NavigationAction {
             return false;
         }
         let Some(action) = decision.downcast_ref::<webkit2gtk::NavigationAction>() else {
@@ -200,7 +203,7 @@ fn build_window(app: &gtk::Application, launch: &LaunchInfo) -> (gtk::Applicatio
 }
 
 fn attach_ui_smoke(
-    webview: &webkit2gtk::WebView,
+    webview: &WebView,
     out_dir: &Path,
     hold_seconds: u32,
     smoke_result: Rc<RefCell<Option<bool>>>,
