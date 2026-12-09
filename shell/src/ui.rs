@@ -114,7 +114,8 @@ pub fn run(icon: Option<PathBuf>, backend: Backend, smoke_out: Option<PathBuf>, 
             backend.shutdown();
         }
     }
-    match *smoke_result.borrow() {
+    let smoke_outcome = smoke_result.borrow().to_owned();
+    match smoke_outcome {
         Some(true) => 0,
         Some(false) => 1,
         None => exit_code,
