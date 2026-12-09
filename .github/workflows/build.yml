@@ -169,3 +169,30 @@ jobs:
             out/kylin/SHA256SUMS-*.txt
           if-no-files-found: error
           retention-days: 14
+
+  publish:
+    needs: package
+    runs-on: ubuntu-22.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v5
+        with:
+          pattern: DBX-kylin-*
+          path: dist
+          merge-multiple: true
+
+      - name: Publish release assets
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          VERSION: ${{ inputs.version }}
+        run: |
+          set -euo pipefail
+          tag="kylin-v${VERSION}"
+          ls -lh dist
+          if ! gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release create "$tag" --repo "$GITHUB_REPOSITORY" \
+              --title "DBX 麒麟 V10 / UOS 兼容包 ${VERSION}" \
+              --notes "GTK3 + WebKitGTK 4.0 兼容构建（glibc 2.31 基线），x86_64 与 aarch64 便携包 + 自解压安装器。\n\n安装：先安装图形依赖 \`sudo apt install libgtk-3-0 libwebkit2gtk-4.0-37\`，再执行 \`./DBX-${VERSION}-linux-<arch>-installer\`。"
+          fi
+          gh release upload "$tag" dist/* --repo "$GITHUB_REPOSITORY" --clobber
