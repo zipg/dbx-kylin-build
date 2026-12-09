@@ -90,7 +90,7 @@ pub fn run(icon: Option<PathBuf>, backend: Backend, smoke_out: Option<PathBuf>, 
                 None => {
                     window.connect_delete_event(|_, _| {
                         gtk::main_quit();
-                        glib::Propagation::Proceed
+                        glib::signal::Inhibit(false)
                     });
                 }
             }
