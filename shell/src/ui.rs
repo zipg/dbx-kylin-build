@@ -259,6 +259,7 @@ fn attach_ui_smoke(
         let webview = webview.clone();
         let out_dir = out_dir.clone();
         let smoke_result = smoke_result.clone();
+        let app = app.clone();
         let started = Instant::now();
 
         // 首屏挂载与首轮接口请求需要时间；8s 后注入收集器并打点。
