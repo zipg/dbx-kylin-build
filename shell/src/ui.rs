@@ -86,10 +86,13 @@ pub fn run(icon: Option<PathBuf>, backend: Backend, smoke_out: Option<PathBuf>, 
             window.show_all();
 
             match smoke {
-                Some(out_dir) => attach_ui_smoke(&webview, &out_dir, hold_seconds, smoke_result_for_ui.clone()),
+                Some(out_dir) => {
+                    attach_ui_smoke(&webview, &out_dir, hold_seconds, smoke_result_for_ui.clone(), app.clone())
+                }
                 None => {
-                    window.connect_delete_event(|_, _| {
-                        gtk::main_quit();
+                    let app = app.clone();
+                    window.connect_delete_event(move |_, _| {
+                        app.quit();
                         glib::signal::Inhibit(false)
                     });
                 }
@@ -222,13 +225,20 @@ fn build_window(app: &gtk::Application, launch: &LaunchInfo) -> (gtk::Applicatio
     (window, webview)
 }
 
-fn attach_ui_smoke(webview: &WebView, out_dir: &Path, hold_seconds: u32, smoke_result: Rc<RefCell<Option<bool>>>) {
+fn attach_ui_smoke(
+    webview: &WebView,
+    out_dir: &Path,
+    hold_seconds: u32,
+    smoke_result: Rc<RefCell<Option<bool>>>,
+    app: gtk::Application,
+) {
     let out_dir: PathBuf = out_dir.to_path_buf();
     let webview = webview.clone();
 
     {
         let smoke_result = smoke_result.clone();
         let out_dir = out_dir.clone();
+        let app = app.clone();
         glib::timeout_add_seconds_local_once(45, move || {
             if smoke_result.borrow().is_some() {
                 return;
@@ -238,7 +248,7 @@ fn attach_ui_smoke(webview: &WebView, out_dir: &Path, hold_seconds: u32, smoke_r
             let report = serde_json::json!({ "ok": false, "timeout": true });
             let _ = std::fs::create_dir_all(&out_dir);
             let _ = std::fs::write(out_dir.join("ui-smoke-report.json"), format!("{report:#}\n"));
-            gtk::main_quit();
+            app.quit();
         });
     }
 
@@ -296,11 +306,12 @@ fn attach_ui_smoke(webview: &WebView, out_dir: &Path, hold_seconds: u32, smoke_r
 
                 if hold_seconds > 0 {
                     // 给外部抓屏留出窗口存活时间。
-                    glib::timeout_add_seconds_local_once(hold_seconds, || {
-                        gtk::main_quit();
+                    let app = app.clone();
+                    glib::timeout_add_seconds_local_once(hold_seconds, move || {
+                        app.quit();
                     });
                 } else {
-                    gtk::main_quit();
+                    app.quit();
                 }
             });
         });
