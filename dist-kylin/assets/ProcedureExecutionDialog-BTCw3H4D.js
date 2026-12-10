@@ -1,0 +1,1 @@
+export{Ni as default}from"./App-BNAUL1EN.js";
