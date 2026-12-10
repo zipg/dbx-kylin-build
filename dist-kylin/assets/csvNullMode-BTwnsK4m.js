@@ -1,1 +1,0 @@
-function e(e){return e===`necessary`?`necessary`:`all`}function t(e){return/[",\r\n]/.test(e)}function n(e,n){return n===`necessary`&&!t(e)?e:`"${e.replace(/"/g,`""`)}"`}var r=`marker`;function i(e){return e===`empty`?`empty`:r}function a(e){return e===`empty`?``:`\\N`}export{e as a,n as i,a as n,i as r,r as t};

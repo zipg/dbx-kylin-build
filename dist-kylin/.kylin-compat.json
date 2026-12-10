@@ -1,19 +1,19 @@
 {
   "oklchKept": 311,
-  "colorMixRewritten": 214,
+  "colorMixRewritten": 212,
   "mediaRangeRewritten": 26,
-  "colorMixDeclarations": 203,
+  "colorMixDeclarations": 201,
   "colorMixGuardedOnly": 15,
   "colorMixDropped": 0,
-  "themeSensitiveFallbacks": 203,
+  "themeSensitiveFallbacks": 201,
   "artifact": {
     "unguardedColorMix": 0,
     "mq4RangesRemaining": 0,
-    "colorMixGuardedByThisPass": 224,
+    "colorMixGuardedByThisPass": 222,
     "oklchKept": 307
   },
   "files": {
-    "assets/AiAssistant-D-1hWHQb.css": {
+    "assets/AiAssistant-D5dV3pNh.css": {
       "colorMixRewritten": 3,
       "colorMixGuardedOnly": 0,
       "colorMixDropped": 0,
@@ -21,7 +21,7 @@
       "themeSensitiveFallbacks": 3,
       "guardedByThisPass": 3
     },
-    "assets/App-xQ5UfI_-.css": {
+    "assets/App-C_PgFBB2.css": {
       "colorMixRewritten": 48,
       "colorMixGuardedOnly": 10,
       "colorMixDropped": 0,
@@ -45,7 +45,7 @@
       "themeSensitiveFallbacks": 0,
       "guardedByThisPass": 0
     },
-    "assets/DatabaseBrowser-BJz_1sCx.css": {
+    "assets/DatabaseBrowser-C-z_bB8E.css": {
       "colorMixRewritten": 0,
       "colorMixGuardedOnly": 0,
       "colorMixDropped": 0,
@@ -61,7 +61,7 @@
       "themeSensitiveFallbacks": 0,
       "guardedByThisPass": 0
     },
-    "assets/DatabaseExportDialog-D0j62mf_.css": {
+    "assets/DatabaseExportDialog-Cf6sQxZh.css": {
       "colorMixRewritten": 0,
       "colorMixGuardedOnly": 0,
       "colorMixDropped": 0,
@@ -85,7 +85,7 @@
       "themeSensitiveFallbacks": 3,
       "guardedByThisPass": 3
     },
-    "assets/DataGrid-CON7Urey.css": {
+    "assets/DataGrid-DrCNGCyo.css": {
       "colorMixRewritten": 8,
       "colorMixGuardedOnly": 0,
       "colorMixDropped": 0,
@@ -93,7 +93,7 @@
       "themeSensitiveFallbacks": 5,
       "guardedByThisPass": 8
     },
-    "assets/DataTransferDialog-BqIMpQkY.css": {
+    "assets/DataTransferDialog-n3rHUboG.css": {
       "colorMixRewritten": 0,
       "colorMixGuardedOnly": 0,
       "colorMixDropped": 0,
@@ -109,7 +109,7 @@
       "themeSensitiveFallbacks": 0,
       "guardedByThisPass": 0
     },
-    "assets/DocumentBrowser-C1SnS2I3.css": {
+    "assets/DocumentBrowser-CdM_XT8a.css": {
       "colorMixRewritten": 5,
       "colorMixGuardedOnly": 0,
       "colorMixDropped": 0,
@@ -133,7 +133,7 @@
       "themeSensitiveFallbacks": 2,
       "guardedByThisPass": 2
     },
-    "assets/EditorSettingsDialog-B31O7VQG.css": {
+    "assets/EditorSettingsDialog-xSTbxLsh.css": {
       "colorMixRewritten": 17,
       "colorMixGuardedOnly": 0,
       "colorMixDropped": 0,
@@ -165,7 +165,7 @@
       "themeSensitiveFallbacks": 0,
       "guardedByThisPass": 0
     },
-    "assets/index-e5BHGS_3.css": {
+    "assets/index-B6o3OEYX.css": {
       "colorMixRewritten": 4,
       "colorMixGuardedOnly": 0,
       "colorMixDropped": 0,
@@ -213,7 +213,7 @@
       "themeSensitiveFallbacks": 0,
       "guardedByThisPass": 0
     },
-    "assets/MqAdminConsole-DMEb3p4O.css": {
+    "assets/MqAdminConsole-BPeLzo65.css": {
       "colorMixRewritten": 46,
       "colorMixGuardedOnly": 0,
       "colorMixDropped": 0,
@@ -253,13 +253,13 @@
       "themeSensitiveFallbacks": 0,
       "guardedByThisPass": 0
     },
-    "assets/ObjectBrowser-Dc7gtrxq.css": {
-      "colorMixRewritten": 2,
+    "assets/ObjectBrowser-B_RrZoXY.css": {
+      "colorMixRewritten": 0,
       "colorMixGuardedOnly": 0,
       "colorMixDropped": 0,
       "mediaRangeRewritten": 0,
-      "themeSensitiveFallbacks": 2,
-      "guardedByThisPass": 2
+      "themeSensitiveFallbacks": 0,
+      "guardedByThisPass": 0
     },
     "assets/ObjectSourceDialog-Dgs6ksUz.css": {
       "colorMixRewritten": 0,
@@ -309,7 +309,7 @@
       "themeSensitiveFallbacks": 2,
       "guardedByThisPass": 2
     },
-    "assets/QueryEditor-BoIRNnXK.css": {
+    "assets/QueryEditor-B529RiJA.css": {
       "colorMixRewritten": 8,
       "colorMixGuardedOnly": 0,
       "colorMixDropped": 0,
@@ -341,7 +341,7 @@
       "themeSensitiveFallbacks": 0,
       "guardedByThisPass": 0
     },
-    "assets/RedisKeyBrowser-WgjndYWC.css": {
+    "assets/RedisKeyBrowser-Dyw-rS9F.css": {
       "colorMixRewritten": 2,
       "colorMixGuardedOnly": 0,
       "colorMixDropped": 0,
@@ -389,7 +389,7 @@
       "themeSensitiveFallbacks": 5,
       "guardedByThisPass": 5
     },
-    "assets/SqlLibraryPanel-pjwSo91p.css": {
+    "assets/SqlLibraryPanel-Bf-u8gjt.css": {
       "colorMixRewritten": 0,
       "colorMixGuardedOnly": 0,
       "colorMixDropped": 0,
@@ -429,7 +429,7 @@
       "themeSensitiveFallbacks": 0,
       "guardedByThisPass": 0
     },
-    "assets/TableStructureEditor-BLMJNPVP.css": {
+    "assets/TableStructureEditor-kL3MUipl.css": {
       "colorMixRewritten": 23,
       "colorMixGuardedOnly": 0,
       "colorMixDropped": 0,
