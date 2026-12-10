@@ -38,7 +38,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p out
-          docker run --rm -v "$PWD:/w" -w /w debian:bullseye bash -lc '
+          docker run --rm -v "$PWD:/w" -w /w -e DBX_SHELL_BUILD="${{ inputs.tag || format('kylin-v{0}', inputs.version) }}" debian:bullseye bash -lc '
             set -euo pipefail
             export DEBIAN_FRONTEND=noninteractive
             printf "%s\n" \
@@ -68,6 +68,8 @@ jobs:
             curl -sSf https://sh.rustup.rs | sh -s -- -y --profile minimal --default-toolchain 1.88.0 >/dev/null
             . "$HOME/.cargo/env"
             cd /w/shell
+            export DBX_SHELL_BUILD="${DBX_SHELL_BUILD:-dev}"
+            echo "build tag: $DBX_SHELL_BUILD"
             cargo build --release --locked
             cp target/release/dbx-desktop /w/out/dbx-desktop
             bin=/w/out/dbx-desktop
