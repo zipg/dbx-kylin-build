@@ -320,7 +320,7 @@ fn attach_blank_screen_watchdog(
                 crate::render::log(&data_dir, &format!("健康探针：{raw}"));
                 if elements >= 10 {
                     crate::render::clear_safe_render_marker(&data_dir);
-                    return;
+                    return glib::Continue(false);
                 }
                 crate::render::mark_safe_render(&data_dir, "加载完成后 DOM 元素过少（疑似白屏）");
                 crate::render::write_report(&data_dir, &raw, None);
@@ -335,6 +335,7 @@ fn attach_blank_screen_watchdog(
                 dialog.run();
                 dialog.hide();
                 app.quit();
+                glib::Continue(false)
             });
         });
     }));
