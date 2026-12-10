@@ -1,1 +1,0 @@
-export{Ni as default}from"./App-y2ixSmza.js";
