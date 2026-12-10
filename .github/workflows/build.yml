@@ -61,7 +61,7 @@ jobs:
               return 1
             }
             apt_install ca-certificates curl git pkg-config build-essential binutils file \
-              libgtk-3-dev libwebkit2gtk-4.0-dev
+              libgtk-3-dev libwebkit2gtk-4.0-dev libdbus-1-dev
             rm -rf /var/lib/apt/lists/*
             echo "基底 glibc: $(getconf GNU_LIBC_VERSION | awk "{print \$2}")"
             echo "webkit2gtk-4.0: $(pkg-config --modversion webkit2gtk-4.0)"
