@@ -21,8 +21,7 @@
   });
   define(Array.prototype, "toSpliced", function (start, deleteCount) {
     var copy = this.slice();
-    var args = Array.prototype.slice.call(arguments);
-    Array.prototype.splice.apply(copy, args);
+    Array.prototype.splice.apply(copy, Array.prototype.slice.call(arguments));
     return copy;
   });
   define(Array.prototype, "with", function (index, value) {
@@ -68,6 +67,7 @@
 })();
 </script>
 
+<script>window.__DBX_EMBEDDED_SHELL__ = true;</script>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/png" href="./favicon.png" />
     <link rel="manifest" href="./dbx.webmanifest" />
@@ -557,7 +557,7 @@
           // Dismissing the banner is a per-device decision about an advisory notice. It must not
           // silence the blocking gate, which is re-asked every session on purpose: a shell whose
           // stylesheet is dropped renders as an unusable UI, and users need to know why.
-          const dismissedDegraded = report.tier === "degraded" && storage("localStorage", BANNER_KEY) === "1";
+          const dismissedDegraded = report.tier === "degraded" && (window.__DBX_EMBEDDED_SHELL__ === true || storage("localStorage", BANNER_KEY) === "1");
           if (report.tier !== "ok" && !report.bypassed && !dismissedDegraded) {
             renderNotice(report.tier, TEXT[pickLanguage()] || TEXT.en, report.missing);
           }
