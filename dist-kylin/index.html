@@ -67,6 +67,32 @@
 })();
 </script>
 
+<script>/* DBX: 把页面与 console 错误留给外壳探针 */
+(function () {
+  if (window.__dbxSmoke) return;
+  var state = { errors: [], rejections: [] };
+  window.__dbxSmoke = state;
+  window.addEventListener("error", function (event) {
+    try { state.errors.push(String((event && event.message) || (event && event.target && event.target.tagName) || (event && event.type))); } catch (ignored) {}
+  }, true);
+  window.addEventListener("unhandledrejection", function (event) {
+    try { state.rejections.push(String(event && event.reason && (event.reason.stack || event.reason.message) || event.reason)); } catch (ignored) {}
+  });
+  ["error", "warn"].forEach(function (level) {
+    var original = console[level] ? console[level].bind(console) : function () {};
+    console[level] = function () {
+      try {
+        var text = Array.prototype.map.call(arguments, function (arg) {
+          try { return arg && arg.stack ? String(arg.stack) : String(arg); } catch (ignored) { return "?"; }
+        }).join(" ");
+        state.errors.push("console." + level + ": " + text.slice(0, 400));
+      } catch (ignored) {}
+      original.apply(null, arguments);
+    };
+  });
+})();
+</script>
+
 <script>window.__DBX_EMBEDDED_SHELL__ = true;</script>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/png" href="./favicon.png" />
@@ -126,7 +152,7 @@
         );
       })();
     </script>
-    <script type="module" crossorigin src="./assets/index-TGFI5ZA9.js"></script>
+    <script type="module" crossorigin src="./assets/index-CoYxCss_.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/rolldown-runtime-COiEfhsA.js">
     <link rel="modulepreload" crossorigin href="./assets/marked-DxMZrZM_.js">
     <link rel="modulepreload" crossorigin href="./assets/ui-DLZMU_7J.js">

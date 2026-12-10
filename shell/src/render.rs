@@ -21,8 +21,10 @@ const SAFE_RENDER_ENV: &[(&str, &str)] = &[
     ("WEBKIT_DISABLE_COMPOSITING_MODE", "1"),
     // 强制 Mesa 软件光栅化，避开厂商 GL 驱动
     ("LIBGL_ALWAYS_SOFTWARE", "1"),
-    // 无特权 user namespace 的系统（麒麟/UOS 常见）上 bwrap 起不来，WebProcess 会被打死
+    // 无特权 user namespace 的系统（麒麟/UOS 常见）上 bwrap 起不来，WebProcess 会被打死。
+    // 2.40+ 认 DISABLE_SANDBOX_THIS_IS_DANGEROUS，2.38（麒麟自带的 2.38.6）只认 FORCE_SANDBOX=0，两个都设。
     ("WEBKIT_DISABLE_SANDBOX_THIS_IS_DANGEROUS", "1"),
+    ("WEBKIT_FORCE_SANDBOX", "0"),
 ];
 
 fn marker_file(data_dir: &Path) -> PathBuf {

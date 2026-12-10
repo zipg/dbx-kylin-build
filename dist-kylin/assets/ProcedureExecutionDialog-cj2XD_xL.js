@@ -1,1 +1,0 @@
-export{wi as default}from"./App-W8xaIX-L.js";
