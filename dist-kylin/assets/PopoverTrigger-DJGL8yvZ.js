@@ -1,0 +1,1 @@
+import{$t as e,Mn as t,Qn as n,Wt as r,X as i,gn as a,sn as o,yn as s}from"./ui-DLZMU_7J.js";var c=e({__name:`PopoverTrigger`,props:{asChild:{type:Boolean},as:{}},setup(e){let c=e;return(e,l)=>(a(),r(n(i),o({"data-slot":`popover-trigger`},c),{default:t(()=>[s(e.$slots,`default`)]),_:3},16))}});export{c as t};

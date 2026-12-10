@@ -1,0 +1,1 @@
+function e(e){return e.shiftKey?`range`:e.metaKey||e.ctrlKey?`toggle`:`single`}function t(e,t,n){if(t!==null&&t>=0&&t<e.length)return t;if(!n)return null;let r=e.findIndex(e=>e.type===n.type&&e.id===n.id);return r>=0?r:null}function n(e,t,n){if(e<=0||t<0||t>=e||n<0||n>=e)return[];let r=Math.min(t,n),i=Math.max(t,n);return Array.from({length:i-r+1},(e,t)=>r+t)}export{n,e as r,t};

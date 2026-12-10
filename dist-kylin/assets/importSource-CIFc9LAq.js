@@ -1,0 +1,1 @@
+function e(e){return typeof e==`string`?e.split(/[\\/]/).pop()||e:e.name}function t(e,t){return e?.sourceRef?{fileOrPath:e.filePath,sourceRef:e.sourceRef}:{fileOrPath:t,sourceRef:null}}function n(e){return!e?.sourceRef||!e.filePath?null:{sourceRef:e.sourceRef,filePath:e.filePath}}export{e as n,n as r,t};

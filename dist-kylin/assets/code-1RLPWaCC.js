@@ -1,0 +1,1 @@
+import{d as e}from"./backend-errors-BLm_KUt-.js";var t=e({name:`code`,size:24,node:[[`path`,{d:`m16 18 6-6-6-6`,key:`eg8j8`}],[`path`,{d:`m8 6-6 6 6 6`,key:`ppft3o`}]]});export{t};

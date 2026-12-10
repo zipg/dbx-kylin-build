@@ -1,0 +1,1 @@
+import{$ as e,$t as t,Mn as n,Qn as r,Wt as i,gn as a,sn as o,yn as s}from"./ui-DLZMU_7J.js";var c=t({__name:`PopoverAnchor`,props:{reference:{},asChild:{type:Boolean},as:{}},setup(t){let c=t;return(t,l)=>(a(),i(r(e),o({"data-slot":`popover-anchor`},c),{default:n(()=>[s(t.$slots,`default`)]),_:3},16))}});export{c as t};

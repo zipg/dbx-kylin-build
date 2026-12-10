@@ -1,0 +1,1 @@
+function e(e){return e===`elasticsearch`||e===`easysearch`}function t(e){return e===`meilisearch`}function n(e){return e===`solr`}function r(e){return e===`couchdb`}export{n as i,e as n,t as r,r as t};

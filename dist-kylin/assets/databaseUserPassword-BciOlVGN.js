@@ -1,0 +1,1 @@
+function e(){let e=new Uint8Array(24),t;do crypto.getRandomValues(e),t=Array.from(e,e=>`ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!_`[e&63]).join(``);while(!/[A-Z]/.test(t)||!/[a-z]/.test(t)||!/[0-9]/.test(t)||!/[!_]/.test(t));return t}export{e as t};

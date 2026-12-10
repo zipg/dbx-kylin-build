@@ -1,1 +1,0 @@
-import{K as e,Nt as t,Vt as n,Yt as r,in as i,sn as a,yn as o,zn as s}from"./ui-BmzerXEh.js";var c=n({__name:`PopoverTrigger`,props:{asChild:{type:Boolean},as:{}},setup(n){let c=n;return(n,l)=>(i(),t(s(e),r({"data-slot":`popover-trigger`},c),{default:o(()=>[a(n.$slots,`default`)]),_:3},16))}});export{c as t};

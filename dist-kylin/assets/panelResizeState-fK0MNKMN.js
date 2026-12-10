@@ -1,0 +1,1 @@
+import{Wn as e}from"./ui-DLZMU_7J.js";var t=e(!1),n=new Set;function r(e){typeof document<`u`&&document.body.classList.toggle(`dbx-is-resizing`,e)}function i(){t.value||(t.value=!0,r(!0))}function a(){if(!t.value)return;t.value=!1,r(!1);let e=[...n];n.clear();for(let t of e)try{t()}catch{}}function o(e){return t.value?(n.add(e),!0):!1}export{t as i,o as n,a as r,i as t};

@@ -1,1 +1,0 @@
-var e=`dbx:focus-object-browser-search`;function t(t){typeof window>`u`||window.dispatchEvent(new CustomEvent(e,{detail:{tabId:t}}))}function n(e){if(!(e instanceof CustomEvent))return;let t=e.detail?.tabId;return typeof t==`string`&&t.length>0?t:void 0}export{n,t as r,e as t};

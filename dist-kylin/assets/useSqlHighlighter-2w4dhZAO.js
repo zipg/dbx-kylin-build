@@ -1,1 +1,0 @@
-import{jn as e,tn as t}from"./ui-BmzerXEh.js";import{t as n}from"./useTheme-CSfdqxN6.js";import{n as r,t as i}from"./sqlHighlighter-Dhg45WsJ.js";function a(){let{isDark:a}=n(),o=e();t(async()=>{o.value=await i({appearance:()=>a.value?`dark`:`light`})});function s(e){return o.value?.(e)??r(e)}return{highlight:s,sqlHighlighter:o}}export{a as t};
