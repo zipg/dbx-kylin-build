@@ -1,1 +1,0 @@
-import{n as e}from"./clipboard-D1tPWX9r.js";function t(t){let n=t?.clipboardOutputFilter;return n?n.of(t=>e(t)):[]}export{t};

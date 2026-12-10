@@ -1,0 +1,1 @@
+export{wi as default}from"./App-CONedege.js";
