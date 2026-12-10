@@ -185,7 +185,6 @@ jobs:
           pattern: DBX-kylin-*
           path: dist
           merge-multiple: true
-
       - name: Publish release assets
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -195,9 +194,30 @@ jobs:
           set -euo pipefail
           tag="${INPUT_TAG:-kylin-v${VERSION}}"
           ls -lh dist
-          if ! gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+
+          # 每个版本都必须带 release note：优先 release-notes/<tag>.md，缺失时生成兜底说明
+          notes_file="release-notes/${tag}.md"
+          if [ -f "$notes_file" ]; then
+            echo "使用 $notes_file"
+          else
+            echo "警告：release-notes/${tag}.md 不存在，生成兜底说明" >&2
+            notes_file="$(mktemp)"
+            {
+              echo "## DBX ${VERSION} · 麒麟 V10 / UOS 兼容包"
+              echo
+              echo "- 架构：x86_64（amd64）、aarch64（arm64）"
+              echo "- 基线：glibc <= 2.28、WebKitGTK 4.0（soup2），不依赖 Tauri / webkit2gtk-4.1"
+              echo "- 产物：便携包 \`DBX-${VERSION}-linux-<arch>-kylin.tar.gz\`、自解压安装器 \`DBX-${VERSION}-linux-<arch>-installer\`"
+              echo "- 安装：\`bash DBX-${VERSION}-linux-<arch>-installer\`（支持 --dry-run / --no-desktop-icon / --uninstall）"
+              echo "- 校验：\`sha256sum -c SHA256SUMS-<arch>.txt\`"
+            } > "$notes_file"
+          fi
+
+          if gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release edit "$tag" --repo "$GITHUB_REPOSITORY" --notes-file "$notes_file"
+          else
             gh release create "$tag" --repo "$GITHUB_REPOSITORY" \
               --title "DBX 麒麟 V10 / UOS 兼容包 ${VERSION}" \
-              --notes "GTK3 + WebKitGTK 4.0 兼容构建（glibc 2.31 基线），x86_64 与 aarch64 便携包 + 自解压安装器。\n\n安装：先安装图形依赖 \`sudo apt install libgtk-3-0 libwebkit2gtk-4.0-37\`，再执行 \`./DBX-${VERSION}-linux-<arch>-installer\`。"
+              --notes-file "$notes_file"
           fi
           gh release upload "$tag" dist/* --repo "$GITHUB_REPOSITORY" --clobber
