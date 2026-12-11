@@ -1,1 +1,0 @@
-import{Wn as e}from"./ui-DLZMU_7J.js";import{Nc as t}from"./api-D8s9o6c0.js";var n=e(!0),r=null;function i(){return r||(r=t().then(e=>(n.value=e.passwordViewerEnabled!==!1,n.value)).catch(()=>(n.value=!1,r=null,!1))),r}function a(e){return typeof e==`string`&&e.startsWith(`__DBX_SAVED_CREDENTIAL__:`)}export{a as n,n as r,i as t};
