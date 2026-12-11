@@ -1,0 +1,1 @@
+import{Wn as e}from"./ui-DLZMU_7J.js";import{ut as t}from"./tabWindowTransfer-s_89vtDF.js";import{n,t as r}from"./sqlHighlighter-RDTL9KP5.js";function i(){let{isDark:i}=t(),a=e(),o=!1;function s(){o||(o=!0,r({appearance:()=>i.value?`dark`:`light`}).then(e=>{a.value=e}))}function c(e){return s(),a.value?.(e)??n(e)}return{highlight:c,sqlHighlighter:a}}export{i as t};
