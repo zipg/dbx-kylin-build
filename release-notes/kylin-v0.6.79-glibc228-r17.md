@@ -7,7 +7,7 @@
 | 点了没反应 | 菜单走 `tabWindowTransfer.openTabInNewWindow`，其实现 `if (!isTauriRuntime()) return;` → 壳内静默返回。改为派发应用自身的 detach 请求，复用壳开窗通道 |
 | 新窗口显示整个应用 | `resolveWindowContext()` 非 Tauri 环境一律返回「主窗口」，忽略 `?dbxDetachedTab=`。现在壳内也解析，独立窗口只渲染对应标签 |
 | 主窗口标签残留 | 独立窗口开出后关闭源标签（含文件标签） |
-| 独立窗口报 `__TAURI_INTERNALS__.invoke` 错 | 注入无害 stub（壳内没有 Tauri） |
+| 独立窗口报 `__TAURI_INTERNALS__.invoke` 错 | 注入无害 stub（壳内没有 Tauri；r18 修正注入顺序） |
 
 ## 实测（麒麟 V10 SP1 aarch64，r16/r17）
 
