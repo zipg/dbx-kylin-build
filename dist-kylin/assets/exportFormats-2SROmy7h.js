@@ -1,0 +1,4 @@
+import{n as e}from"./rolldown-runtime-COiEfhsA.js";import{Y as t}from"./api-XDvLF53Q.js";import{o as n}from"./csvNullMode-DUmkODcl.js";var r=e({formatCsv:()=>i,formatSqlInsert:()=>o,formatTsv:()=>a});function i(e,t,r=`all`,i=`\\N`){let a=e.map(e=>n(e,r)).join(`,`),o=i?n(i,`necessary`):``;return`${a}\n${t.map(e=>e.map(e=>e===null?o:n(String(e),r)).join(`,`)).join(`
+`)}`}function a(e,t,n=`\\N`){let r=e=>{let t=e===null?n||``:String(e);return t.includes(`	`)||t.includes(`
+`)||t.includes(`\r`)?`"${t.replace(/"/g,`""`)}"`:t};return`${e.map(r).join(`	`)}\n${t.map(e=>e.map(r).join(`	`)).join(`
+`)}`}function o({insertMode:e=`batch`,...n}){return t({...n,batchSize:e===`single`?1:void 0})}export{o as n,a as r,r as t};

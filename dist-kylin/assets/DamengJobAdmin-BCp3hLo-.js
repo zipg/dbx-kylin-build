@@ -1,1 +1,0 @@
-import{$t as e,Wt as t,gn as n}from"./ui-DLZMU_7J.js";import{t as r}from"./DatabaseJobAdmin-BaSwnQaS.js";var i=e({__name:`DamengJobAdmin`,props:{connection:{},initialSelection:{}},setup(e){return(i,a)=>(n(),t(r,{connection:e.connection,"initial-selection":e.initialSelection},null,8,[`connection`,`initial-selection`]))}});export{i as default};
